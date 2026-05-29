@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment Use Guides — Notice · Interpret · Act</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5f1e8;
+    --paper-dark: #ede8db;
+    --rule: #c8bfa8;
+    --accent-1: #2d5a3d;   /* teacher guide — forest */
+    --accent-2: #7b3f00;   /* family guide — terra */
+    --accent-3: #1b3a6b;   /* admin guide — navy */
+    --notice-yellow: #e8d87f;
+    --interpret-sage: #a8c4a0;
+    --act-sky: #8ab4d4;
+    --tag-bg: rgba(0,0,0,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 clamp(1.5rem, 5vw, 5rem);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    min-height: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--notice-yellow);
+  }
+
+  .header-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    opacity: 0.92;
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .header-nav a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+
+  .header-nav a:hover { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 7vw, 5rem);
+    max-width: 960px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-1);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-3);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #444;
+    max-width: 640px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  /* NIA badge strip */
+  .nia-strip {
+    display: flex;
+    gap: 0;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 3.5rem;
+  }
+
+  .nia-step {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nia-step:not(:last-child) { border-right: 1.5px solid var(--rule); }
+
+  .nia-step.notice { background: var(--notice-yellow); color: #5a4e00; }
+  .nia-step.interpret { background: var(--interpret-sage); color: #1e3d1e; }
+  .nia-step.act { background: var(--act-sky); color: #0d2a40; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 5vw, 5rem) 1rem;
+    color: #888;
+    border-top: 1.5px solid var(--rule);
+  }
+
+  /* ── GUIDE CARDS ── */
+  .guides-grid {
+    padding: 0 clamp(1.5rem, 5vw, 5rem) clamp(3rem, 7vw, 6rem);
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .guide-card {
+    display: grid;
+    grid-template-columns: 4px 1fr;
+    gap: 0 2.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .guide-card:nth-child(2) { animation-delay: 0.1s; }
+  .guide-card:nth-child(3) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .guide-stripe { border-radius: 4px; }
+  .guide-stripe-1 { background: var(--accent-1); }
+  .guide-stripe-2 { background: var(--accent-2); }
+  .guide-stripe-3 { background: var(--accent-3); }
+
+  .guide-body { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .guide-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .guide-audience {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+    background: var(--tag-bg);
+  }
+
+  .guide-card-1 .guide-audience { color: var(--accent-1); background: rgba(45,90,61,0.09); }
+  .guide-card-2 .guide-audience { color: var(--accent-2); background: rgba(123,63,0,0.09); }
+  .guide-card-3 .guide-audience { color: var(--accent-3); background: rgba(27,58,107,0.09); }
+
+  .guide-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.85rem;
+    color: #aaa;
+  }
+
+  .guide-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .guide-desc {
+    font-size: 0.95rem;
+    color: #555;
+    max-width: 640px;
+    line-height: 1.7;
+  }
+
+  /* ── RESOURCE GRID ── */
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .resource-card {
+    background: white;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .resource-card:hover {
+    border-color: currentColor;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  .guide-card-1 .resource-card:hover { color: var(--accent-1); }
+  .guide-card-2 .resource-card:hover { color: var(--accent-2); }
+  .guide-card-3 .resource-card:hover { color: var(--accent-3); }
+
+  .resource-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .guide-card-1 .resource-icon { background: rgba(45,90,61,0.1); }
+  .guide-card-2 .resource-icon { background: rgba(123,63,0,0.1); }
+  .guide-card-3 .resource-icon { background: rgba(27,58,107,0.1); }
+
+  .resource-info { display: flex; flex-direction: column; gap: 0.1rem; }
+
+  .resource-type {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .resource-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  /* ── FRAMEWORK EXPLAINER ── */
+  .framework-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 5vw, 5rem);
+    margin-top: 2rem;
+  }
+
+  .framework-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .framework-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.1;
+  }
+
+  .framework-sub {
+    font-size: 0.9rem;
+    opacity: 0.55;
+    max-width: 380px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+
+  .step-panel {
+    padding: 2rem 1.75rem;
+  }
+
+  .step-panel.notice { background: rgba(232,216,127,0.15); }
+  .step-panel.interpret { background: rgba(168,196,160,0.12); }
+  .step-panel.act { background: rgba(138,180,212,0.12); }
+
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    opacity: 0.25;
+  }
+
+  .step-word {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-panel.notice .step-word { color: var(--notice-yellow); }
+  .step-panel.interpret .step-word { color: var(--interpret-sage); }
+  .step-panel.act .step-word { color: var(--act-sky); }
+
+  .step-q {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+    color: var(--paper);
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem clamp(1.5rem, 5vw, 5rem);
+    border-top: 1.5px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: #888;
+  }
+
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  /* ── DIVIDER ── */
+  .guide-divider {
+    border: none;
+    border-top: 1px dashed var(--rule);
+    margin: 0.5rem 0 0;
+  }
+
+  /* ── UTILITY ── */
+  @media (max-width: 700px) {
+    .header-nav { display: none; }
+    .header { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">Assessment Use Guides</div>
+  <nav>
+    <ul class="header-nav">
+      <li><a href="#guides">Guides</a></li>
+      <li><a href="#framework">Framework</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Smarter Balanced Assessment Resources</p>
+  <h1>From evidence<br>to <em>thoughtful</em> action.</h1>
+  <p class="hero-sub">These guides help teachers, administrators, and families move from assessment results to informed, responsible next steps — using a common process grounded in professional judgment.</p>
+  <div class="nia-strip">
+    <div class="nia-step notice">👁 Notice</div>
+    <div class="nia-step interpret">🔎 Interpret</div>
+    <div class="nia-step act">✦ Act</div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<p class="section-label" id="guides">Three Use Guides</p>
+
+<div class="guides-grid">
+
+  <!-- GUIDE 1: Family Discussions -->
+  <div class="guide-card guide-card-1">
+    <div class="guide-stripe guide-stripe-1"></div>
+    <div class="guide-body">
+      <div class="guide-meta">
+        <span class="guide-audience">Teachers &amp; Families</span>
+        <span class="guide-number">Guide 01</span>
+      </div>
+      <h2 class="guide-title">Planning for Discussions with Families About Smarter Balanced Summative Results</h2>
+      <p class="guide-desc">
+        Summative results can open important conversations — or create confusion without the right context. This two-part guide helps teachers combine Smarter Balanced data with current classroom evidence to group students meaningfully, then prepare for honest, supportive family conversations that go beyond a single score.
+      </p>
+      <hr class="guide-divider">
+      <div class="resources">
+        <a class="resource-card" href="#">
+          <div class="resource-icon">📄</div>
+          <div class="resource-info">
+            <span class="resource-type">Document</span>
+            <span class="resource-name">Download Use Guide (.docx / .pdf)</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🌿</div>
+          <div class="resource-info">
+            <span class="resource-type">Interactive</span>
+            <span class="resource-name">Decision Tree</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🔬</div>
+          <div class="resource-info">
+            <span class="resource-type">Walkthrough</span>
+            <span class="resource-name">Annotated Report Walk-Through</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🎞</div>
+          <div class="resource-info">
+            <span class="resource-type">Slides</span>
+            <span class="resource-name">Interactive Slide Deck</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">▶</div>
+          <div class="resource-info">
+            <span class="resource-type">Video</span>
+            <span class="resource-name">Short Explainer Video</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE 2: FIAB / Teacher -->
+  <div class="guide-card guide-card-2">
+    <div class="guide-stripe guide-stripe-2"></div>
+    <div class="guide-body">
+      <div class="guide-meta">
+        <span class="guide-audience">Teachers</span>
+        <span class="guide-number">Guide 02</span>
+      </div>
+      <h2 class="guide-title">Using FIAB Reports for Instructional Decisions</h2>
+      <p class="guide-desc">
+        Focused Interim Assessment Blocks give teachers targeted, rapid feedback on one to three learning targets. This guide helps teachers notice patterns in item-level and group reports, interpret those patterns alongside classroom evidence, and decide what to do — in tomorrow's lesson, the upcoming unit, or next year's planning.
+      </p>
+      <hr class="guide-divider">
+      <div class="resources">
+        <a class="resource-card" href="#">
+          <div class="resource-icon">📄</div>
+          <div class="resource-info">
+            <span class="resource-type">Document</span>
+            <span class="resource-name">Download Use Guide (.docx / .pdf)</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🌿</div>
+          <div class="resource-info">
+            <span class="resource-type">Interactive</span>
+            <span class="resource-name">Decision Tree</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🔬</div>
+          <div class="resource-info">
+            <span class="resource-type">Walkthrough</span>
+            <span class="resource-name">Annotated Report Walk-Through</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🎞</div>
+          <div class="resource-info">
+            <span class="resource-type">Slides</span>
+            <span class="resource-name">Interactive Slide Deck</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">▶</div>
+          <div class="resource-info">
+            <span class="resource-type">Video</span>
+            <span class="resource-name">Short Explainer Video</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE 3: Administrator / Target Reports -->
+  <div class="guide-card guide-card-3">
+    <div class="guide-stripe guide-stripe-3"></div>
+    <div class="guide-body">
+      <div class="guide-meta">
+        <span class="guide-audience">School &amp; District Leaders</span>
+        <span class="guide-number">Guide 03</span>
+      </div>
+      <h2 class="guide-title">Using Target Reports for Curricular Adjustment, Allocating Coaching and Support, and Informing Monitoring</h2>
+      <p class="guide-desc">
+        Target Reports show where groups of students consistently fell below — or above — the Level 3 threshold across assessment targets. This guide helps school and district leaders identify which targets need follow-up, determine whether action belongs at the classroom, school, or district level, and plan next steps without over-interpreting year-to-year-variable data.
+      </p>
+      <hr class="guide-divider">
+      <div class="resources">
+        <a class="resource-card" href="https://docs.google.com/document/d/10EJNxzNwdzHuVXINVkwb5jgpk_zVDrtOuDyafkN2pPE/edit?usp=sharing" target="_blank" rel="noopener">
+          <div class="resource-icon">📄</div>
+          <div class="resource-info">
+            <span class="resource-type">Document</span>
+            <span class="resource-name">Download Use Guide (.docx / .pdf)</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🌿</div>
+          <div class="resource-info">
+            <span class="resource-type">Interactive</span>
+            <span class="resource-name">Decision Tree</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🔬</div>
+          <div class="resource-info">
+            <span class="resource-type">Walkthrough</span>
+            <span class="resource-name">Annotated Report Walk-Through</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">🎞</div>
+          <div class="resource-info">
+            <span class="resource-type">Slides</span>
+            <span class="resource-name">Interactive Slide Deck</span>
+          </div>
+        </a>
+        <a class="resource-card" href="#">
+          <div class="resource-icon">▶</div>
+          <div class="resource-info">
+            <span class="resource-type">Video</span>
+            <span class="resource-name">Short Explainer Video</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FRAMEWORK EXPLAINER -->
+<section class="framework-section" id="framework">
+  <div class="framework-header">
+    <h2>The Notice →<br>Interpret → Act Process</h2>
+    <p class="framework-sub">Every guide is built around the same three-step process. Assessment results are a starting point, not an answer.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-panel notice">
+      <div class="step-num">01</div>
+      <p class="step-word">Notice</p>
+      <p class="step-q">What do I see in the data?</p>
+      <p class="step-desc">Look for patterns — which targets, items, or groups stand out — before reaching for explanations. Resist the impulse to diagnose immediately.</p>
+    </div>
+    <div class="step-panel interpret">
+      <div class="step-num">02</div>
+      <p class="step-word">Interpret</p>
+      <p class="step-q">What might this mean, and what else should I check?</p>
+      <p class="step-desc">Check the pattern against classroom evidence, student work, pacing guides, and prior results. Consider alternative explanations before deciding.</p>
+    </div>
+    <div class="step-panel act">
+      <div class="step-num">03</div>
+      <p class="step-word">Act</p>
+      <p class="step-q">What should I do next?</p>
+      <p class="step-desc">Choose a specific, feasible next step — matched to the strength of the evidence. Plan when you will revisit the question.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Assessment Use Guides</span>
+  <span>Smarter Balanced Assessment Consortium · 2025–2026</span>
+</footer>
+
+</body>
+</html>
